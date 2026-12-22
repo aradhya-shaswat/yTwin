@@ -2,8 +2,13 @@
 
 from __future__ import annotations
 
+import os
+from pathlib import Path
+from unittest.mock import patch
+
 import pytest
 
+from app.config import _find_bundled_deno
 from app.errors import ApiError
 from app.services.extraction import (
     map_yt_dlp_error,
@@ -191,3 +196,42 @@ def test_map_yt_dlp_error_never_exposes_raw_internals(
     assert err.code == expected_code
     assert err.status_code == expected_status
     assert "ERROR:" not in err.message
+
+
+def test_map_yt_dlp_error_distinguishes_bot_check_from_private_video() -> None:
+    bot_err = map_yt_dlp_error(
+        RuntimeError(
+            "ERROR: Sign in to confirm you're not a bot. Use --cookies-from-browser or --cookies"
+        )
+    )
+    assert bot_err.code == "UNSUPPORTED_SOURCE"
+    assert "bot-verification" in bot_err.message
+    assert "membership" not in bot_err.message
+
+    private_err = map_yt_dlp_error(
+        RuntimeError("ERROR: Private video. Sign in if you've been granted access")
+    )
+    assert private_err.code == "UNSUPPORTED_SOURCE"
+    assert "membership" in private_err.message
+
+
+def test_find_bundled_deno_falls_back_when_find_deno_bin_fails(tmp_path: Path) -> None:
+    fallback_dir = tmp_path / "vendor" / "bin"
+    fallback_dir.mkdir(parents=True)
+    exe_name = "deno.exe" if os.name == "nt" else "deno"
+    fake_bin = fallback_dir / exe_name
+    fake_bin.write_bytes(b"fake")
+    fake_bin.chmod(0o755)
+
+    class _FakeDeno:
+        __file__ = str(tmp_path / "deno" / "__init__.py")
+
+        @staticmethod
+        def find_deno_bin() -> str:
+            raise FileNotFoundError("missing scripts dir")
+
+    with (
+        patch.dict("sys.modules", {"deno": _FakeDeno}),
+        patch("app.config._deno_fallback_candidates", return_value=[fake_bin]),
+    ):
+        assert _find_bundled_deno() == str(fake_bin)

@@ -163,21 +163,40 @@ def map_yt_dlp_error(exc: Exception) -> ApiError:
     if any(
         token in raw
         for token in (
-            "private video",
+            "sign in to confirm you're not a bot",
+            "sign in to confirm you’re not a bot",
             "sign in to confirm",
-            "members-only",
-            "join this channel",
-            "age-restricted",
-            "confirm your age",
-            "login required",
-            "cookies",
+            "not a bot",
+            "use --cookies-from-browser",
+            "use --cookies",
             "captcha",
         )
     ):
         return ApiError(
             code="UNSUPPORTED_SOURCE",
             message=(
-                "This video requires sign-in, membership, or access verification "
+                "YouTube blocked this request from the server's network with a bot-verification "
+                "check. Try again later or run the acquisition API from a non-datacenter IP."
+            ),
+            status_code=422,
+        )
+
+    if any(
+        token in raw
+        for token in (
+            "private video",
+            "members-only",
+            "join this channel",
+            "age-restricted",
+            "confirm your age",
+            "login required",
+            "cookies",
+        )
+    ):
+        return ApiError(
+            code="UNSUPPORTED_SOURCE",
+            message=(
+                "This video requires sign-in, membership, or age verification "
                 "and cannot be acquired by yTwin."
             ),
             status_code=422,
