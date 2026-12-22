@@ -1,0 +1,36 @@
+# Dependencies
+node_modules/
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Build & generated assets
+dist/
+build/
+coverage/
+*.tsbuildinfo
+apps/web/public/ffmpeg/
+test-fixtures/generated/
+.vercel/
+
+# Test & Playwright artifacts
+playwright-report/
+test-results/
+
+# Local environment & runtime temp files
+.env
+.env.local
+.env.*.local
+apps/api/tmp/
+tmp/
+*.log
+
+# OS & editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

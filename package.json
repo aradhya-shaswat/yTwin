@@ -1,0 +1,54 @@
+{
+  "name": "ytwin",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "description": "yTwin is a browser-based media-to-audio converter with YouTube acquisition and FFmpeg WebAssembly encoding.",
+  "author": "Aradhya Shaswat (https://aradhya.xyz)",
+  "homepage": "https://yt.axshy.xyz",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/aradhya-shaswat/yTwin.git"
+  },
+  "license": "MIT",
+  "workspaces": [
+    "apps/web",
+    "packages/*"
+  ],
+  "engines": {
+    "bun": ">=1.2.0"
+  },
+  "scripts": {
+    "postinstall": "bun scripts/sync-ffmpeg-core.mjs",
+    "dev": "bun scripts/dev.mjs",
+    "dev:web": "bun --filter @ytwin/web dev",
+    "dev:api": "uv run --directory apps/api uvicorn app.main:app --reload --host 127.0.0.1 --port 8000",
+    "build": "bun --filter @ytwin/shared-types build && bun --filter @ytwin/web build",
+    "build:web": "bun --filter @ytwin/web build",
+    "sync:ffmpeg": "bun scripts/sync-ffmpeg-core.mjs",
+    "fixtures": "bun scripts/generate-fixtures.mjs",
+    "benchmark": "bun scripts/benchmark.mjs",
+    "typecheck": "bun --filter @ytwin/shared-types typecheck && bun --filter @ytwin/web typecheck",
+    "typecheck:api": "uv run --directory apps/api pyright",
+    "lint": "bunx eslint . && bunx prettier --check .",
+    "lint:fix": "bunx eslint . --fix && bunx prettier --write .",
+    "lint:api": "uv run --directory apps/api ruff check . && uv run --directory apps/api ruff format --check .",
+    "test": "bun run test:web && bun run test:api",
+    "test:web": "bun --filter @ytwin/web test",
+    "test:api": "uv run --directory apps/api pytest",
+    "test:e2e": "bunx playwright test --config tests/e2e/playwright.config.ts",
+    "check": "bun run typecheck && bun run lint && bun run lint:api && bun run typecheck:api && bun run test && bun run build"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.66.1",
+    "@types/node": "26.6.12",
+    "eslint": "10.17.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "eslint-plugin-react-refresh": "0.5.8",
+    "globals": "17.15.1",
+    "prettier": "3.10.3",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.77.0"
+  }
+}

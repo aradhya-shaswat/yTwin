@@ -1,0 +1,12 @@
+node_modules
+dist
+build
+coverage
+.venv
+.vercel
+apps/web/public/ffmpeg
+test-fixtures/generated
+bun.lock
+uv.lock
+playwright-report
+test-results

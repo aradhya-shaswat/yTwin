@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" shape-rendering="crispEdges">
+  <style>
+    .frame { fill: #f6f4ef; stroke: #2c2924; }
+    .ink { fill: #181714; }
+    .accent { fill: #1e4968; }
+    @media (prefers-color-scheme: dark) {
+      .frame { fill: #161614; stroke: #cfc9bd; }
+      .ink { fill: #eae6dd; }
+      .accent { fill: #6ea5ca; }
+    }
+  </style>
+  <rect class="frame" x="0.5" y="0.5" width="15" height="15" stroke-width="1" />
+  <rect class="ink" x="3" y="5" width="2" height="6" />
+  <rect class="accent" x="7" y="3" width="2" height="10" />
+  <rect class="ink" x="11" y="5" width="2" height="6" />
+</svg>

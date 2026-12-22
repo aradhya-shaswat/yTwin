@@ -1,0 +1,92 @@
+:root {
+  color-scheme: light;
+
+  /* Light theme: warm cotton paper and archival ink */
+  --bg-canvas: #f6f4ef;
+  --bg-rail: #ece8df;
+  --bg-stage: #efeae0;
+  --bg-surface: #fcfbf8;
+  --bg-input: #fcfbf8;
+  --bg-hover: #e8e3d9;
+  --bg-active: #e2dcd0;
+
+  --ink-primary: #181714;
+  --ink-secondary: #504c45;
+  --ink-muted: #69645b;
+
+  --rule: #d9d3c7;
+  --rule-strong: #bab2a3;
+  --rule-ink: #2c2924;
+
+  /* Single restrained accent: Prussian fountain-pen ink */
+  --accent: #1e4968;
+  --accent-hover: #16374f;
+  --accent-subtle: #e4ebf0;
+  --accent-border: #9cb4c5;
+  --accent-ink: #fcfbf8;
+
+  /* Functional semantic tones */
+  --ok: #285c3f;
+  --ok-subtle: #e6efe9;
+  --ok-border: #aec7b7;
+
+  --warn: #85520e;
+  --warn-subtle: #f4ecdd;
+  --warn-border: #d7be92;
+
+  --err: #9c2b23;
+  --err-subtle: #f6e7e5;
+  --err-border: #d8a7a2;
+
+  /* System typography: editorial serif display, crisp UI sans, tabular mono */
+  --font-display:
+    "Sitka Heading", "Palatino Linotype", "Book Antiqua", "Iowan Old Style", Charter, Georgia,
+    Cambria, serif;
+  --font-sans:
+    "Segoe UI Variable Text", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --font-mono: "Cascadia Mono", "SFMono-Regular", Consolas, ui-monospace, Menlo, Monaco, monospace;
+
+  /* Geometry */
+  --radius-none: 0px;
+  --radius-xs: 2px;
+  --radius-sm: 3px;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Dark theme: warm matte graphite and chalk ink */
+  --bg-canvas: #161614;
+  --bg-rail: #121210;
+  --bg-stage: #11110f;
+  --bg-surface: #1c1b19;
+  --bg-input: #141412;
+  --bg-hover: #252420;
+  --bg-active: #2d2c27;
+
+  --ink-primary: #eae6dd;
+  --ink-secondary: #aba599;
+  --ink-muted: #8b8579;
+
+  --rule: #2b2a25;
+  --rule-strong: #413f38;
+  --rule-ink: #cfc9bd;
+
+  --accent: #6ea5ca;
+  --accent-hover: #83b6d8;
+  --accent-subtle: #1a2730;
+  --accent-border: #355268;
+  --accent-ink: #0f161b;
+
+  --ok: #72aa86;
+  --ok-subtle: #1a261e;
+  --ok-border: #34523f;
+
+  --warn: #d4a154;
+  --warn-subtle: #282115;
+  --warn-border: #594624;
+
+  --err: #dc7369;
+  --err-subtle: #2b1a19;
+  --err-border: #5e312d;
+}
